@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login — Colonia de Vacaciones</title>
+    <style>
+        :root {
+            --gap: 14px;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: #111827;
+            padding: 28px;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px rgba(0,0,0,.35);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 22px;
+        }
+
+        p.sub {
+            margin: 0 0 22px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #cbd5e1;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: #0b1220;
+            color: #e2e8f0;
+        }
+
+            input:focus {
+                outline: none;
+                border-color: #6366f1;
+                box-shadow: 0 0 0 3px rgba(99,102,241,.2);
+            }
+
+        .row {
+            display: grid;
+            gap: var(--gap);
+            margin-bottom: var(--gap);
+        }
+
+        .switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+            .switch input {
+                width: 16px;
+                height: 16px;
+                accent-color: #22c55e;
+            }
+
+        button {
+            width: 100%;
+            padding: 12px 16px;
+            border: 0;
+            border-radius: 10px;
+            background: #6366f1;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            button[disabled] {
+                opacity: .7;
+                cursor: not-allowed;
+            }
+
+        .muted {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+
+        .error {
+            background: #7f1d1d;
+            color: #fecaca;
+            border: 1px solid #ef4444;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px 0 0;
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        .ok {
+            background: #052e1a;
+            color: #bbf7d0;
+            border: 1px solid #22c55e;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px 0 0;
+            font-size: 13px;
+        }
+
+        a {
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        .hint {
+            font-size: 12px;
+            opacity: .8;
+            margin-top: 8px
+        }
+
+        .back-btn {
+            background: #64748b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 15px;
+            width: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+            .back-btn:hover {
+                background: #475569;
+            }
+
+        .credentials {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #6366f1;
+        }
+
+        .credential-item {
+            margin: 8px 0;
+            font-size: 13px;
+        }
+
+        .connection-status {
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .connection-ok {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #bbf7d0;
+        }
+
+        .connection-error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            color: #fecaca;
+        }
+    </style>
+</head>
+<body>
+    <div class="card" role="main" aria-labelledby="title">
+        <button class="back-btn" onclick="goBack()">← Volver al Inicio</button>
+
+        <h1 id="title">Iniciar sesión</h1>
+        <p class="sub">Accedé a tu cuenta</p>
+
+        <div id="connectionStatus" class="connection-status connection-error">
+            🔍 Buscando servidor...
+        </div>
+
+        <form id="form" class="row" autocomplete="on" novalidate>
+            <div class="row">
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="monitor@example.com" autocomplete="email" required value="monitor@example.com" />
+            </div>
+            <div class="row">
+                <label for="password">Password</label>
+                <input id="password" type="password" placeholder="••••••" autocomplete="current-password" required value="123" />
+            </div>
+
+            <!-- Opcionales: claves de monitor/coordinador -->
+            <div class="row" style="margin-top:6px">
+                <label class="switch" for="isStaff">
+                    <input id="isStaff" type="checkbox" checked />
+                    <span>Soy monitor/coordinador</span>
+                </label>
+            </div>
+
+            <div id="staffFields" class="row">
+                <div class="row">
+                    <label for="monitorCode">Clave de Monitor (si sos monitor)</label>
+                    <input id="monitorCode" type="password" placeholder="12345" autocomplete="off" value="12345" />
+                </div>
+                <div class="row">
+                    <label for="coordCode">Clave de Coordinador (si sos coordinador)</label>
+                    <input id="coordCode" type="password" placeholder="123456" autocomplete="off" value="123456" />
+                </div>
+                <div class="hint">Si tu cuenta es de padre/madre, dejá estos campos vacíos.</div>
+            </div>
+
+            <button id="btn" type="submit">Ingresar</button>
+            <div id="msg" role="status"></div>
+        </form>
+
+        <div class="credentials">
+            <p><strong>🔑 Credenciales de prueba:</strong></p>
+            <div class="credential-item">👥 <strong>Monitor:</strong> monitor@example.com / password</div>
+            <div class="credential-item">👨‍🏫 <strong>Coordinador:</strong> coordinador@example.com / password</div>
+            <div class="credential-item">👨‍👩‍👧‍👦 <strong>Padre:</strong> padre@example.com / password</div>
+            <div class="hint">* Marcar "Soy monitor/coordinador" y usar claves si corresponde</div>
+        </div>
+
+        <p class="muted">¿No tenés cuenta? <a href="./register.html">Registrate</a></p>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Elementos del DOM
+        const form = document.getElementById('form');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const isStaffCheckbox = document.getElementById('isStaff');
+        const monitorCodeInput = document.getElementById('monitorCode');
+        const coordCodeInput = document.getElementById('coordCode');
+        const submitBtn = document.getElementById('btn');
+        const msgDiv = document.getElementById('msg');
+        const connectionStatus = document.getElementById('connectionStatus');
+
+        // Configurar funciones
+        const setMsg = (text, type) => authModule.setMessage(msgDiv, text, type);
+        const setConnStatus = (message, isOk) => authModule.setConnectionStatus(connectionStatus, message, isOk);
+        const setLoad = (loading) => authModule.setLoading(submitBtn, loading);
+
+        // Manejo del formulario
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const formData = {
+                email: emailInput.value.trim(),
+                password: passwordInput.value,
+                monitorCode: isStaffCheckbox.checked ? monitorCodeInput.value : null,
+                coordinatorCode: isStaffCheckbox.checked ? coordCodeInput.value : null
+            };
+
+            const result = await authModule.handleLogin(formData, authModule.config.API_BASE, authModule.setMessage, authModule.setLoading, msgDiv, submitBtn);
+
+            if (result && result.token) {
+                localStorage.setItem('token', result.token);
+                localStorage.setItem('userEmail', result.email || formData.email);
+
+                let userRole = result.role;
+                if (!userRole) {
+                    const email = formData.email;
+                    if (email.includes('monitor')) userRole = 2;
+                    else if (email.includes('coordinador')) userRole = 3;
+                    else userRole = 1;
+                }
+                localStorage.setItem('userRole', userRole.toString());
+
+                setTimeout(() => authModule.redirectByRole(userRole), 1000);
+            }
+        });
+
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            authModule.initializeAuth(connectionStatus, authModule.setConnectionStatus);
+        });
+    </script>
+
+</body>
+</html>

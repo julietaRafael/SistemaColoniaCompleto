@@ -1,0 +1,758 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Coordinador - Colonia de Vacaciones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #059669;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: var(--dark);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 250px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid #334155;
+            margin-bottom: 20px;
+        }
+
+            .logo h1 {
+                font-size: 18px;
+                color: var(--primary);
+            }
+
+            .logo .subtitle {
+                font-size: 12px;
+                color: var(--gray);
+                margin-top: 5px;
+            }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin: 5px 15px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+            .nav-link:hover, .nav-link.active {
+                background: var(--primary);
+                color: white;
+            }
+
+            .nav-link i {
+                width: 20px;
+                text-align: center;
+            }
+
+        /* MAIN CONTENT */
+        .main-content {
+            grid-column: 2;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* STATS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+
+            .stat-card.warning {
+                border-left-color: var(--warning);
+            }
+
+            .stat-card.success {
+                border-left-color: var(--secondary);
+            }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-card.warning .stat-number {
+            color: var(--warning);
+        }
+
+        .stat-card.success .stat-number {
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* QUICK ACTIONS */
+        .quick-actions {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: var(--dark);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: var(--light);
+            border: 2px dashed var(--border);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--dark);
+        }
+
+            .action-btn:hover {
+                border-color: var(--primary);
+                background: #e0f2fe;
+                transform: translateY(-2px);
+            }
+
+        .action-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* RECENT ACTIVITY */
+        .recent-activity {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+            .activity-item:last-child {
+                border-bottom: none;
+            }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: #e0f2fe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .activity-time {
+            color: var(--gray);
+            font-size: 12px;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: 600;
+            }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background: var(--primary-dark);
+            }
+
+        .btn-secondary {
+            background: var(--gray);
+            color: white;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                grid-column: 1;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h1>🏖️ Mi Colonia</h1>
+                <div class="subtitle">Sistema de Gestión</div>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <span>📊</span> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="openModal('gruposModal')">
+                        <span>👥</span> Gestionar Grupos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="openModal('monitoresModal')">
+                        <span>🛡️</span> Gestionar Monitores
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="openModal('actividadesModal')">
+                        <span>📅</span> Actividades
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="openModal('transporteModal')">
+                        <span>🚌</span> Transporte
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="openModal('reportesModal')">
+                        <span>📈</span> Reportes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="openModal('autorizacionesModal')">
+                        <span>📝</span> Autorizaciones
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="openModal('encuestasModal')">
+                        <span>📋</span> Encuestas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="openModal('comunicacionModal')">
+                        <span>📢</span> Comunicación
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <header class="header">
+                <div class="user-info">
+                    <div class="user-avatar">C</div>
+                    <div>
+                        <h3 id="userName">Coordinador</h3>
+                        <p id="userEmail">coordinador@example.com</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">🚪 Cerrar Sesión</button>
+            </header>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalNinos">0</span>
+                    <span class="stat-label">Niños Inscritos</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="totalMonitores">0</span>
+                    <span class="stat-label">Monitores Activos</span>
+                </div>
+                <div class="stat-card warning">
+                    <span class="stat-number" id="asistenciaHoy">0%</span>
+                    <span class="stat-label">Asistencia Hoy</span>
+                </div>
+                <div class="stat-card success">
+                    <span class="stat-number" id="actividadesHoy">0</span>
+                    <span class="stat-label">Actividades Hoy</span>
+                </div>
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <section class="quick-actions">
+                <h2 class="section-title">⚡ Acciones Rápidas</h2>
+                <div class="actions-grid">
+                    <a href="#" class="action-btn" onclick="openModal('nuevoGrupoModal')">
+                        <div class="action-icon">👥</div>
+                        <div>Crear Nuevo Grupo</div>
+                    </a>
+                    <a href="#" class="action-btn" onclick="openModal('nuevaActividadModal')">
+                        <div class="action-icon">📅</div>
+                        <div>Programar Actividad</div>
+                    </a>
+                    <a href="#" class="action-btn" onclick="openModal('nuevoReporteModal')">
+                        <div class="action-icon">📊</div>
+                        <div>Generar Reporte</div>
+                    </a>
+                    <a href="#" class="action-btn" onclick="openModal('enviarComunicadoModal')">
+                        <div class="action-icon">📢</div>
+                        <div>Enviar Comunicado</div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- RECENT ACTIVITY -->
+            <section class="recent-activity">
+                <h2 class="section-title">🕒 Actividad Reciente</h2>
+                <ul class="activity-list" id="activityList">
+                    <!-- Las actividades se cargarán con JavaScript -->
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODALES -->
+    <!-- Modal Grupos -->
+    <div id="gruposModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>👥 Gestión de Grupos</h3>
+                <button class="close-modal" onclick="closeModal('gruposModal')">×</button>
+            </div>
+            <div class="form-group">
+                <label>Lista de Grupos:</label>
+                <select class="form-control" id="listaGrupos">
+                    <option>Grupo 1 - 6-8 años</option>
+                    <option>Grupo 2 - 9-11 años</option>
+                    <option>Grupo 3 - 12-14 años</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Asignar Monitor:</label>
+                <select class="form-control">
+                    <option>Carlos Gómez</option>
+                    <option>Ana López</option>
+                    <option>Pedro Martínez</option>
+                </select>
+            </div>
+            <button class="btn btn-primary">💾 Guardar Cambios</button>
+        </div>
+    </div>
+
+    <!-- Modal Comunicación -->
+    <!-- Modal Comunicación SIMPLIFICADO -->
+    <div id="comunicacionModal" class="modal">
+        <div class="modal-content" style="max-width: 800px; max-height: 90vh;">
+            <div class="modal-header">
+                <h3>📢 Comunicación con Padres</h3>
+                <button class="close-modal" onclick="closeModal('comunicacionModal')">×</button>
+            </div>
+
+            <!-- PESTAÑAS -->
+            <div class="tabs" style="display: flex; margin-bottom: 20px; border-bottom: 2px solid var(--border);">
+                <button class="tab-btn active" onclick="comunicacionManager.openTab('comunicadoTab', this)">
+                    📝 Nuevo Comunicado
+                </button>
+                <button class="tab-btn" onclick="comunicacionManager.openTab('historialTab', this)">
+                    📋 Historial
+                </button>
+            </div>
+
+            <!-- PESTAÑA NUEVO COMUNICADO -->
+            <div id="comunicadoTab" class="tab-content">
+                <div class="form-group">
+                    <label>🔍 Destinatarios:</label>
+                    <select class="form-control" id="destinatarios" onchange="comunicacionManager.mostrarOpcionesGrupo()">
+                        <option value="todos">👨‍👩‍👧‍👦 Todos los padres</option>
+                        <option value="grupo">👥 Grupo específico</option>
+                        <option value="pendientes">⏳ Padres con autorizaciones pendientes</option>
+                    </select>
+                </div>
+
+                <div id="grupoContainer" class="form-group" style="display: none;">
+                    <label>👥 Seleccionar Grupo:</label>
+                    <select class="form-control" id="selectGrupo">
+                        <!-- Se llena con JavaScript -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>📋 Asunto:</label>
+                    <input type="text" class="form-control" id="asuntoComunicado" placeholder="Ej: Cambio de actividad para mañana...">
+                </div>
+
+                <div class="form-group">
+                    <label>🚨 Nivel de Urgencia:</label>
+                    <select class="form-control" id="urgencia">
+                        <option value="baja">🟢 Baja - Informativo</option>
+                        <option value="media" selected>🟡 Media - Importante</option>
+                        <option value="alta">🔴 Alta - Urgente</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>💬 Mensaje:</label>
+                    <textarea class="form-control" id="mensajeComunicado" rows="6" placeholder="Escribe tu mensaje aquí..."></textarea>
+                </div>
+
+                <button class="btn btn-primary" onclick="comunicacionManager.enviarComunicado()" style="width: 100%;">
+                    📤 Enviar Comunicado
+                </button>
+            </div>
+
+            <!-- PESTAÑA HISTORIAL -->
+            <div id="historialTab" class="tab-content" style="display: none;">
+                <div style="max-height: 400px; overflow-y: auto;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--light);">
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--border);">Fecha</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--border);">Destinatarios</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--border);">Asunto</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--border);">Urgencia</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--border);">Enviado a</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--border);">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historialBody">
+                            <!-- Se llena con JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INCLUIR EL ARCHIVO DE COMUNICACIÓN -->
+    <script src="comunicacion.js"></script>
+
+    <!-- Modal Reportes -->
+    <div id="reportesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📈 Generar Reportes</h3>
+                <button class="close-modal" onclick="closeModal('reportesModal')">×</button>
+            </div>
+            <div class="form-group">
+                <label>Tipo de Reporte:</label>
+                <select class="form-control">
+                    <option>Asistencia semanal</option>
+                    <option>Actividades realizadas</option>
+                    <option>Autorizaciones pendientes</option>
+                    <option>Encuestas de satisfacción</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Período:</label>
+                <input type="date" class="form-control">
+                <span> hasta </span>
+                <input type="date" class="form-control">
+            </div>
+            <button class="btn btn-primary">📄 Generar Reporte PDF</button>
+        </div>
+    </div>
+
+    <script>
+        // DATOS DE EJEMPLO
+        const datosCoordinador = {
+            totalNinos: 85,
+            totalMonitores: 8,
+            asistenciaHoy: 92,
+            actividadesHoy: 12,
+            actividadesRecientes: [
+                { tipo: 'asistencia', descripcion: 'Monitor Carlos registró asistencia del Grupo 1', tiempo: 'Hace 2 horas' },
+                { tipo: 'foto', descripcion: 'Ana subió fotos del paseo al parque', tiempo: 'Hace 3 horas' },
+                { tipo: 'autorizacion', descripcion: '5 autorizaciones firmadas para la excursión', tiempo: 'Hace 5 horas' },
+                { tipo: 'comunicado', descripcion: 'Se envió comunicado sobre cambio de horario', tiempo: 'Ayer' }
+            ]
+        };
+
+        // INICIALIZACIÓN
+        document.addEventListener('DOMContentLoaded', function () {
+            cargarDashboard();
+            cargarActividadesRecientes();
+        });
+
+        function cargarDashboard() {
+            document.getElementById('totalNinos').textContent = datosCoordinador.totalNinos;
+            document.getElementById('totalMonitores').textContent = datosCoordinador.totalMonitores;
+            document.getElementById('asistenciaHoy').textContent = datosCoordinador.asistenciaHoy + '%';
+            document.getElementById('actividadesHoy').textContent = datosCoordinador.actividadesHoy;
+
+            // Cargar datos del usuario
+            const userEmail = localStorage.getItem('userEmail') || 'coordinador@example.com';
+            document.getElementById('userEmail').textContent = userEmail;
+
+            const userName = userEmail.split('@')[0];
+            document.getElementById('userName').textContent = userName.charAt(0).toUpperCase() + userName.slice(1);
+        }
+
+        function cargarActividadesRecientes() {
+            const activityList = document.getElementById('activityList');
+            activityList.innerHTML = '';
+
+            datosCoordinador.actividadesRecientes.forEach(actividad => {
+                const icon = getActivityIcon(actividad.tipo);
+                const item = document.createElement('li');
+                item.className = 'activity-item';
+                item.innerHTML = `
+                            <div class="activity-icon">${icon}</div>
+                            <div class="activity-content">
+                                <div class="activity-title">${actividad.descripcion}</div>
+                                <div class="activity-time">${actividad.tiempo}</div>
+                            </div>
+                        `;
+                activityList.appendChild(item);
+            });
+        }
+
+        function getActivityIcon(tipo) {
+            const icons = {
+                'asistencia': '✅',
+                'foto': '📷',
+                'autorizacion': '📝',
+                'comunicado': '📢',
+                'reporte': '📊'
+            };
+            return icons[tipo] || '🔔';
+        }
+
+        // FUNCIONES MODALES
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Cerrar modal al hacer click fuera
+        window.onclick = function (event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // LOGOUT
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'login.html';
+        }
+
+        // FUNCIONALIDADES ESPECÍFICAS
+        function enviarComunicado() {
+            alert('📢 Comunicado enviado exitosamente a todos los padres');
+            closeModal('comunicacionModal');
+        }
+
+        function generarReporte() {
+            alert('📄 Reporte generado y descargado en formato PDF');
+            closeModal('reportesModal');
+        }
+
+        function gestionarGrupo() {
+            alert('👥 Cambios en el grupo guardados exitosamente');
+            closeModal('gruposModal');
+        }
+    </script>
+</body>
+</html>

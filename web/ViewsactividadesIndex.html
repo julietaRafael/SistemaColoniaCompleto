@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Colonia de Vacaciones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hamburger {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .hamburger:hover {
+            transform: scale(1.1);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            box-shadow: -2px 0 20px rgba(0,0,0,0.15);
+            transition: right 0.3s ease;
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .sidebar-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.2rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+
+        .user-info {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            background: #f9f9f9;
+        }
+
+        .user-info p {
+            margin: 0.25rem 0;
+            color: #555;
+        }
+
+        .user-role {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .menu {
+            list-style: none;
+            padding: 1rem 0;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #333;
+            text-decoration: none;
+            border-left: 3px solid transparent;
+        }
+
+        .menu-item:hover {
+            background: #f5f5f5;
+            border-left-color: #667eea;
+        }
+
+        .menu-item.active {
+            background: #e8eaf6;
+            border-left-color: #667eea;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .menu-icon {
+            font-size: 1.2rem;
+            margin-right: 0.75rem;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1500;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h2 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .content-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .content-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.2rem;
+            }
+
+            .sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .page-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>🏖️ Colonia de Vacaciones</h1>
+        <button class="hamburger" id="hamburgerBtn">☰</button>
+    </header>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Menú</h2>
+            <button class="close-btn" id="closeBtn">×</button>
+        </div>
+        
+        <div class="user-info">
+            <p><strong>@User.Identity.Name</strong></p>
+            <p>@ViewBag.UserEmail</p>
+            <span class="user-role">@ViewBag.UserRole</span>
+        </div>
+
+        <ul class="menu">
+            @if (ViewBag.UserRole == "Coordinador")
+            {
+                <a href="/Dashboard" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")">
+                    <span class="menu-icon">📊</span> Dashboard
+                </a>
+                <a href="/Participantes" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Participantes" ? "active" : "")">
+                    <span class="menu-icon">👶</span> Participantes
+                </a>
+                <a href="/Tutores" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Tutores" ? "active" : "")">
+                    <span class="menu-icon">👨‍👩‍👧</span> Tutores
+                </a>
+                <a href="/Personal" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Personal" ? "active" : "")">
+                    <span class="menu-icon">👤</span> Personal
+                </a>
+                <a href="/Grupos" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Grupos" ? "active" : "")">
+                    <span class="menu-icon">👥</span> Grupos
+                </a>
+                <a href="/Actividades" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Actividades" ? "active" : "")">
+                    <span class="menu-icon">🎨</span> Actividades
+                </a>
+                <a href="/Sesiones" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Sesiones" ? "active" : "")">
+                    <span class="menu-icon">🗓️</span> Sesiones
+                </a>
+                <a href="/Asistencias" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Asistencias" ? "active" : "")">
+                    <span class="menu-icon">✅</span> Asistencias
+                </a>
+                <a href="/Novedades" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Novedades" ? "active" : "")">
+                    <span class="menu-icon">📰</span> Novedades
+                </a>
+                <a href="/Fotos" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Fotos" ? "active" : "")">
+                    <span class="menu-icon">📷</span> Fotos
+                </a>
+                <a href="/Notificaciones" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Notificaciones" ? "active" : "")">
+                    <span class="menu-icon">🔔</span> Notificaciones
+                </a>
+                <a href="/Transporte" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Transporte" ? "active" : "")">
+                    <span class="menu-icon">🚌</span> Transporte
+                </a>
+                <a href="/Encuestas" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Encuestas" ? "active" : "")">
+                    <span class="menu-icon">📋</span> Encuestas
+                </a>
+                <a href="/Reportes" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Reportes" ? "active" : "")">
+                    <span class="menu-icon">📈</span> Reportes
+                </a>
+            }
+            else if (ViewBag.UserRole == "Monitor")
+            {
+                <a href="/MisGrupos" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "MisGrupos" ? "active" : "")">
+                    <span class="menu-icon">👥</span> Mis Grupos
+                </a>
+                <a href="/Calendario" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Calendario" ? "active" : "")">
+                    <span class="menu-icon">📅</span> Calendario
+                </a>
+                <a href="/Asistencia" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Asistencia" ? "active" : "")">
+                    <span class="menu-icon">✅</span> Asistencia
+                </a>
+                <a href="/Novedades" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Novedades" ? "active" : "")">
+                    <span class="menu-icon">📰</span> Novedades
+                </a>
+                <a href="/Fotos" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Fotos" ? "active" : "")">
+                    <span class="menu-icon">📷</span> Fotos
+                </a>
+            }
+            else if (ViewBag.UserRole == "Padre")
+            {
+                <a href="/MisHijos" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "MisHijos" ? "active" : "")">
+                    <span class="menu-icon">👶</span> Mis Hijos
+                </a>
+                <a href="/CalendarioGrupo" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "CalendarioGrupo" ? "active" : "")">
+                    <span class="menu-icon">📅</span> Calendario del Grupo
+                </a>
+                <a href="/Novedades" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Novedades" ? "active" : "")">
+                    <span class="menu-icon">📰</span> Novedades
+                </a>
+                <a href="/Fotos" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Fotos" ? "active" : "")">
+                    <span class="menu-icon">📷</span> Fotos
+                </a>
+                <a href="/Notificaciones" class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Notificaciones" ? "active" : "")">
+                    <span class="menu-icon">🔔</span> Notificaciones
+                </a>
+            }
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <script>
+        // DOM Elements
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const overlay = document.getElementById('overlay');
+        const sidebar = document.getElementById('sidebar');
+
+        // Toggle sidebar
+        function toggleSidebar() {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        // Event listeners
+        hamburgerBtn.addEventListener('click', toggleSidebar);
+        closeBtn.addEventListener('click', closeSidebar);
+        overlay.addEventListener('click', closeSidebar);
+
+        // Close sidebar when clicking a menu item on mobile
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    closeSidebar();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

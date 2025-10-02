@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colonia de Vacaciones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .login-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            margin-bottom: 20px;
+        }
+
+            .login-btn:hover {
+                background: #ff5252;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+            }
+
+        .clear-btn {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .clear-btn:hover {
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+            .feature h3 {
+                margin-bottom: 10px;
+                font-size: 1.1rem;
+            }
+
+        .session-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏖️ Colonia de Vacaciones</h1>
+        <p>Sistema de Gestión Integral</p>
+
+        <button class="login-btn" onclick="goToLogin()">
+            🚪 Ir al Login
+        </button>
+
+        <div>
+            <button class="clear-btn" onclick="clearSession()">
+                🗑️ Limpiar Sesión
+            </button>
+        </div>
+
+        <div class="session-info" id="sessionInfo">
+            <!-- Información de sesión se mostrará aquí -->
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <h3>👨‍🏫 Coordinadores</h3>
+                <p>Gestión completa</p>
+            </div>
+            <div class="feature">
+                <h3>👥 Monitores</h3>
+                <p>Control de grupos</p>
+            </div>
+            <div class="feature">
+                <h3>👨‍👩‍👧‍👦 Padres</h3>
+                <p>Seguimiento en tiempo real</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mostrar información de sesión actual
+        function showSessionInfo() {
+            const token = localStorage.getItem('token');
+            const role = localStorage.getItem('userRole');
+            const email = localStorage.getItem('userEmail');
+
+            const sessionInfo = document.getElementById('sessionInfo');
+
+            if (token) {
+                sessionInfo.innerHTML = `
+                        <strong>✅ Sesión Activa</strong><br>
+                        Email: ${email || 'No disponible'}<br>
+                        Rol: ${getRoleName(role)}<br>
+                        <small>Si tienes problemas, usa "Limpiar Sesión"</small>
+                    `;
+                sessionInfo.style.background = 'rgba(34, 197, 94, 0.2)';
+            } else {
+                sessionInfo.innerHTML = `
+                        <strong>🔒 No hay sesión activa</strong><br>
+                        <small>Haz clic en "Ir al Login" para iniciar sesión</small>
+                    `;
+                sessionInfo.style.background = 'rgba(255, 107, 107, 0.2)';
+            }
+        }
+
+        function getRoleName(role) {
+            switch (role) {
+                case '1': return 'Padre';
+                case '2': return 'Monitor';
+                case '3': return 'Coordinador';
+                default: return 'No definido';
+            }
+        }
+
+        function goToLogin() {
+            // Limpiar temporalmente el token para forzar login
+            const tempToken = localStorage.getItem('token');
+            localStorage.removeItem('token');
+
+            window.location.href = 'login.html';
+
+            // Restaurar el token después de un momento (por si cancela el login)
+            setTimeout(() => {
+                if (tempToken) {
+                    localStorage.setItem('token', tempToken);
+                }
+            }, 1000);
+        }
+
+        function clearSession() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userEmail');
+            showSessionInfo();
+            alert('✅ Sesión limpiada. Ahora puedes iniciar sesión nuevamente.');
+        }
+
+        // Mostrar información al cargar la página
+        document.addEventListener('DOMContentLoaded', showSessionInfo);
+    </script>
+</body>
+</html>

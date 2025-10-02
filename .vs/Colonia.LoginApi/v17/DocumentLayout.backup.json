@@ -1,0 +1,224 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|c:\\users\\rafel\\source\\repos\\sistema-de-gestion-de-colonias\\sistema-de-gestion-de-colonias-main\\colonia.loginapi\\web\\parent-dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|solutionrelative:web\\parent-dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|c:\\users\\rafel\\source\\repos\\sistema-de-gestion-de-colonias\\sistema-de-gestion-de-colonias-main\\colonia.loginapi\\web\\coordinador-dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|solutionrelative:web\\coordinador-dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|c:\\users\\rafel\\source\\repos\\sistema-de-gestion-de-colonias\\sistema-de-gestion-de-colonias-main\\colonia.loginapi\\web\\comunicacion.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|solutionrelative:web\\comunicacion.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|c:\\users\\rafel\\source\\repos\\sistema-de-gestion-de-colonias\\sistema-de-gestion-de-colonias-main\\colonia.loginapi\\web\\auth.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|solutionrelative:web\\auth.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|c:\\users\\rafel\\source\\repos\\sistema-de-gestion-de-colonias\\sistema-de-gestion-de-colonias-main\\colonia.loginapi\\web\\login.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|solutionrelative:web\\login.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|c:\\users\\rafel\\source\\repos\\sistema-de-gestion-de-colonias\\sistema-de-gestion-de-colonias-main\\colonia.loginapi\\web\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|solutionrelative:web\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|c:\\users\\rafel\\source\\repos\\sistema-de-gestion-de-colonias\\sistema-de-gestion-de-colonias-main\\colonia.loginapi\\web\\monitor-dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|solutionrelative:web\\monitor-dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|c:\\users\\rafel\\source\\repos\\sistema-de-gestion-de-colonias\\sistema-de-gestion-de-colonias-main\\colonia.loginapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|c:\\users\\rafel\\source\\repos\\sistema-de-gestion-de-colonias\\sistema-de-gestion-de-colonias-main\\colonia.loginapi\\endpoints\\monitorendpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|solutionrelative:endpoints\\monitorendpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|c:\\users\\rafel\\source\\repos\\sistema-de-gestion-de-colonias\\sistema-de-gestion-de-colonias-main\\colonia.loginapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|c:\\users\\rafel\\source\\repos\\sistema-de-gestion-de-colonias\\sistema-de-gestion-de-colonias-main\\colonia.loginapi\\endpoints\\loginendpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|solutionrelative:endpoints\\loginendpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|c:\\users\\rafel\\source\\repos\\sistema-de-gestion-de-colonias\\sistema-de-gestion-de-colonias-main\\colonia.loginapi\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{877F339F-C73E-05AC-2599-9F1FCE4A45DD}|Colonia.LoginApi.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "parent-dashboard.html",
+              "DocumentMoniker": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\web\\parent-dashboard.html",
+              "RelativeDocumentMoniker": "web\\parent-dashboard.html",
+              "ToolTip": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\web\\parent-dashboard.html",
+              "RelativeToolTip": "web\\parent-dashboard.html",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAAAFcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-10-02T03:47:08.125Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "comunicacion.js",
+              "DocumentMoniker": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\web\\comunicacion.js",
+              "RelativeDocumentMoniker": "web\\comunicacion.js",
+              "ToolTip": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\web\\comunicacion.js",
+              "RelativeToolTip": "web\\comunicacion.js",
+              "ViewState": "AgIAANUAAAAAAAAAAAAAAOoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-10-02T03:38:42.906Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "login.html",
+              "DocumentMoniker": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\web\\login.html",
+              "RelativeDocumentMoniker": "web\\login.html",
+              "ToolTip": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\web\\login.html",
+              "RelativeToolTip": "web\\login.html",
+              "ViewState": "AgIAACgBAAAAAAAAAAAAADMBAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-10-01T22:33:56.931Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.html",
+              "DocumentMoniker": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\web\\Index.html",
+              "RelativeDocumentMoniker": "web\\Index.html",
+              "ToolTip": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\web\\Index.html",
+              "RelativeToolTip": "web\\Index.html",
+              "ViewState": "AgIAAMEAAAAAAAAAAAAAAMwAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-10-01T23:35:34.096Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "coordinador-dashboard.html",
+              "DocumentMoniker": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\web\\coordinador-dashboard.html",
+              "RelativeDocumentMoniker": "web\\coordinador-dashboard.html",
+              "ToolTip": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\web\\coordinador-dashboard.html",
+              "RelativeToolTip": "web\\coordinador-dashboard.html",
+              "ViewState": "AgIAAB4CAAAAAAAAAAAAACkCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-10-02T02:16:29.076Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "auth.js",
+              "DocumentMoniker": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\web\\auth.js",
+              "RelativeDocumentMoniker": "web\\auth.js",
+              "ToolTip": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\web\\auth.js",
+              "RelativeToolTip": "web\\auth.js",
+              "ViewState": "AgIAAHoAAAAAAAAAAADwv40AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-10-02T03:14:53.225Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAG8AAAAAAAAAAAAgwHkAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-01T23:23:49.789Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MonitorEndpoints.cs",
+              "DocumentMoniker": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\Endpoints\\MonitorEndpoints.cs",
+              "RelativeDocumentMoniker": "Endpoints\\MonitorEndpoints.cs",
+              "ToolTip": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\Endpoints\\MonitorEndpoints.cs",
+              "RelativeToolTip": "Endpoints\\MonitorEndpoints.cs",
+              "ViewState": "AgIAAE0AAAAAAAAAAADwv1cAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-01T23:32:23.938Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "monitor-dashboard.html",
+              "DocumentMoniker": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\web\\monitor-dashboard.html",
+              "RelativeDocumentMoniker": "web\\monitor-dashboard.html",
+              "ToolTip": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\web\\monitor-dashboard.html",
+              "RelativeToolTip": "web\\monitor-dashboard.html",
+              "ViewState": "AgIAAEsCAAAAAAAAAAAAAFMCAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-10-01T22:52:46.257Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAABQAAAAAAAAAAAAAwCoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-10-01T03:48:07.147Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "LoginEndpoints.cs",
+              "DocumentMoniker": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\Endpoints\\LoginEndpoints.cs",
+              "RelativeDocumentMoniker": "Endpoints\\LoginEndpoints.cs",
+              "ToolTip": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\Endpoints\\LoginEndpoints.cs",
+              "RelativeToolTip": "Endpoints\\LoginEndpoints.cs",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAIwFIAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-01T23:08:31.983Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "C:\\Users\\rafel\\source\\repos\\Sistema-de-Gestion-de-Colonias\\Sistema-de-Gestion-de-Colonias-main\\Colonia.LoginApi\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAB3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-10-01T03:38:12.026Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

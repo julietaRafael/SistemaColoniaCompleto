@@ -1,0 +1,599 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Dashboard - Colonia de Vacaciones</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --accent: #f59e0b;
+            --background: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --present: #10b981;
+            --absent: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+
+            .header h1 {
+                color: var(--primary);
+                font-size: 2rem;
+            }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+            .logout-btn:hover {
+                background: #1d4ed8;
+            }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+
+            .card h2 {
+                color: var(--primary);
+                margin-bottom: 20px;
+                font-size: 1.5rem;
+                border-bottom: 2px solid var(--border);
+                padding-bottom: 10px;
+            }
+
+            .card h3 {
+                color: var(--text-primary);
+                margin-bottom: 16px;
+                font-size: 1.2rem;
+            }
+
+        .groups-list {
+            list-style: none;
+        }
+
+            .groups-list li {
+                padding: 12px 16px;
+                margin-bottom: 8px;
+                background: #f1f5f9;
+                border-radius: 8px;
+                border-left: 4px solid var(--primary);
+                font-weight: 500;
+            }
+
+        .children-list {
+            list-style: none;
+        }
+
+        .child-item {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 15px;
+            align-items: center;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .child-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .attendance-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-present {
+            background: var(--present);
+            color: white;
+        }
+
+            .btn-present:hover {
+                background: #0da271;
+            }
+
+        .btn-absent {
+            background: var(--absent);
+            color: white;
+        }
+
+            .btn-absent:hover {
+                background: #dc2626;
+            }
+
+        .btn-info {
+            background: var(--secondary);
+            color: white;
+        }
+
+            .btn-info:hover {
+                background: #475569;
+            }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .calendar-header {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .day-header {
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 12px;
+            padding: 8px;
+        }
+
+        .day {
+            text-align: center;
+            padding: 12px 8px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+            .day:hover {
+                background: #e2e8f0;
+            }
+
+            .day.today {
+                background: var(--primary);
+                color: white;
+            }
+
+        .notifications {
+            list-style: none;
+        }
+
+        .notification-item {
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #fef3c7;
+            border-radius: 8px;
+            border-left: 4px solid var(--warning);
+        }
+
+        .notification-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .notification-message {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: var(--border);
+            margin: 24px 0;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #fecaca;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .success-message {
+            background: #f0fdf4;
+            color: #166534;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #bbf7d0;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .action-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .action-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>📊 Dashboard del Monitor</h1>
+            <div class="user-info">
+                <span id="userName">Cargando...</span>
+                <button class="logout-btn" onclick="logout()">🚪 Cerrar Sesión</button>
+            </div>
+        </div>
+
+        <div id="messageContainer" style="display: none;"></div>
+
+        <div class="main-content">
+            <!-- Left Column -->
+            <div>
+                <!-- My Groups Section -->
+                <div class="card">
+                    <h2>👥 Mis Grupos</h2>
+                    <ul class="groups-list" id="groupsList">
+                        <li>Group A (6-8 años) - 15 niños</li>
+                        <li>Group B (9-11 años) - 12 niños</li>
+                        <li>Group C (12-14 años) - 10 niños</li>
+                    </ul>
+
+                    <div class="quick-actions">
+                        <button class="action-btn action-primary" onclick="viewGroupDetails('A')">
+                            Ver Grupo A
+                        </button>
+                        <button class="action-btn action-secondary" onclick="markAllPresent()">
+                            ✅ Marcar Todos Presentes
+                        </button>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- Children in Group A Section -->
+                <div class="card">
+                    <h3>👶 Niños en Group A</h3>
+                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 15px; padding: 0 16px 12px 16px; font-weight: 600; color: var(--text-secondary); font-size: 14px;">
+                        <span>NOMBRE</span>
+                        <span>ASISTENCIA</span>
+                        <span>INFO MÉDICA</span>
+                    </div>
+                    <ul class="children-list" id="childrenList">
+                        <!-- Children will be loaded here -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Daily Attendance Section -->
+                <div class="card">
+                    <h2>📅 Asistencia Diaria</h2>
+                    <div class="calendar">
+                        <div class="calendar-header">Enero 2024</div>
+                        <div class="day-header">L</div>
+                        <div class="day-header">M</div>
+                        <div class="day-header">M</div>
+                        <div class="day-header">J</div>
+                        <div class="day-header">V</div>
+                        <div class="day-header">S</div>
+                        <div class="day-header">D</div>
+
+                        <!-- Calendar days -->
+                        <div class="day">1</div>
+                        <div class="day">2</div>
+                        <div class="day">3</div>
+                        <div class="day">4</div>
+                        <div class="day">5</div>
+                        <div class="day">6</div>
+                        <div class="day">7</div>
+                        <div class="day">8</div>
+                        <div class="day">9</div>
+                        <div class="day">10</div>
+                        <div class="day">11</div>
+                        <div class="day">12</div>
+                        <div class="day">13</div>
+                        <div class="day">14</div>
+                        <div class="day today">15</div>
+                        <div class="day">16</div>
+                        <div class="day">17</div>
+                        <div class="day">18</div>
+                        <div class="day">19</div>
+                        <div class="day">20</div>
+                        <div class="day">21</div>
+                        <div class="day">22</div>
+                        <div class="day">23</div>
+                        <div class="day">24</div>
+                        <div class="day">25</div>
+                        <div class="day">26</div>
+                        <div class="day">27</div>
+                        <div class="day">28</div>
+                        <div class="day">29</div>
+                        <div class="day">30</div>
+                        <div class="day">31</div>
+                    </div>
+                </div>
+
+                <!-- Notifications & Messages Section -->
+                <div class="card">
+                    <h2>🔔 Notificaciones y Mensajes</h2>
+                    <ul class="notifications" id="notificationsList">
+                        <li class="notification-item">
+                            <div class="notification-title">📧 Comunicación con Padres</div>
+                            <div class="notification-message">Nuevo mensaje del padre de Liam Carter</div>
+                        </li>
+                        <li class="notification-item">
+                            <div class="notification-title">🏖️ Anuncio de la Colonia</div>
+                            <div class="notification-message">Recordatorio: Reunión de planificación mañana a las 10:00</div>
+                        </li>
+                        <li class="notification-item">
+                            <div class="notification-title">⚠️ Alerta Médica</div>
+                            <div class="notification-message">Noah Foster tiene alergia a nueces - recordar para el almuerzo</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <h2>⚡ Acciones Rápidas</h2>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button class="action-btn action-primary" onclick="takeAttendance()">
+                            📝 Tomar Asistencia
+                        </button>
+                        <button class="action-btn action-secondary" onclick="addNewNote()">
+                            📰 Agregar Novedad
+                        </button>
+                        <button class="action-btn action-secondary" onclick="viewReports()">
+                            📊 Ver Reportes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de ejemplo
+        const childrenData = [
+            { id: 1, name: "Liam Carter", attendance: "present", allergies: "Ninguna", emergencyContact: "María Carter - (555) 123-4567" },
+            { id: 2, name: "Olivia Bennett", attendance: "present", allergies: "Ninguna", emergencyContact: "Roberto Bennett - (555) 123-4568" },
+            { id: 3, name: "Noah Foster", attendance: "absent", allergies: "Nueces", emergencyContact: "Laura Foster - (555) 123-4569" },
+            { id: 4, name: "Ava Harper", attendance: "present", allergies: "Ninguna", emergencyContact: "David Harper - (555) 123-4570" },
+            { id: 5, name: "Ethan Hayes", attendance: "present", allergies: "Lácteos", emergencyContact: "Sofía Hayes - (555) 123-4571" },
+            { id: 6, name: "Mia Peterson", attendance: "present", allergies: "Ninguna", emergencyContact: "Carlos Peterson - (555) 123-4572" },
+            { id: 7, name: "James Wilson", attendance: "absent", allergies: "Polen", emergencyContact: "Ana Wilson - (555) 123-4573" }
+        ];
+
+        // Mostrar mensaje
+        function showMessage(message, type = 'success') {
+            const messageContainer = document.getElementById('messageContainer');
+            messageContainer.innerHTML = `
+                    <div class="${type === 'success' ? 'success-message' : 'error-message'}">
+                        ${message}
+                    </div>
+                `;
+            messageContainer.style.display = 'block';
+
+            // Ocultar mensaje después de 5 segundos
+            setTimeout(() => {
+                messageContainer.style.display = 'none';
+            }, 5000);
+        }
+
+        // Cargar lista de niños
+        function loadChildrenList() {
+            const childrenList = document.getElementById('childrenList');
+            childrenList.innerHTML = '';
+
+            childrenData.forEach(child => {
+                const childItem = document.createElement('li');
+                childItem.className = 'child-item';
+
+                childItem.innerHTML = `
+                        <div class="child-name">
+                            ${child.name}
+                            ${child.allergies !== "Ninguna" ? ' ⚠️' : ''}
+                        </div>
+                        <button class="attendance-btn ${child.attendance === 'present' ? 'btn-present' : 'btn-absent'}"
+                                onclick="toggleAttendance(${child.id})">
+                            ${child.attendance === 'present' ? '✅ Presente' : '❌ Ausente'}
+                        </button>
+                        <button class="attendance-btn btn-info" onclick="viewMedicalInfo(${child.id})">
+                            ℹ️ Info
+                        </button>
+                    `;
+
+                childrenList.appendChild(childItem);
+            });
+        }
+
+        // Cambiar asistencia
+        function toggleAttendance(childId) {
+            const child = childrenData.find(c => c.id === childId);
+            if (child) {
+                child.attendance = child.attendance === 'present' ? 'absent' : 'present';
+                loadChildrenList();
+
+                const action = child.attendance === 'present' ? 'presente' : 'ausente';
+                showMessage(`✅ Asistencia actualizada: ${child.name} marcado como ${action}`);
+
+                console.log(`Asistencia actualizada para ${child.name}: ${child.attendance}`);
+            }
+        }
+
+        // Marcar todos presentes
+        function markAllPresent() {
+            if (confirm('¿Marcar a todos los niños como presentes?')) {
+                childrenData.forEach(child => {
+                    child.attendance = 'present';
+                });
+                loadChildrenList();
+                showMessage('✅ Todos los niños marcados como presentes');
+            }
+        }
+
+        // Ver información médica
+        function viewMedicalInfo(childId) {
+            const child = childrenData.find(c => c.id === childId);
+            if (child) {
+                alert(`🏥 Información médica para ${child.name}:
+
+📋 Alergias: ${child.allergies}
+💊 Medicamentos: Ninguno
+📞 Contacto de Emergencia: ${child.emergencyContact}
+🆘 Información adicional: ${child.allergies !== "Ninguna" ? 'PRECAUCIÓN: ' + child.allergies : 'Sin condiciones especiales'}`);
+            }
+        }
+
+        // Ver detalles del grupo
+        function viewGroupDetails(group) {
+            alert(`👥 Información del Grupo ${group}:
+
+🧒 Total de niños: ${childrenData.length}
+✅ Presentes hoy: ${childrenData.filter(c => c.attendance === 'present').length}
+❌ Ausentes hoy: ${childrenData.filter(c => c.attendance === 'absent').length}
+📊 Asistencia: ${Math.round((childrenData.filter(c => c.attendance === 'present').length / childrenData.length) * 100)}%`);
+        }
+
+        // Acciones rápidas
+        function takeAttendance() {
+            showMessage('📝 Función de toma de asistencia activada');
+        }
+
+        function addNewNote() {
+            showMessage('📰 Función de agregar novedad activada');
+        }
+
+        function viewReports() {
+            showMessage('📊 Función de ver reportes activada');
+        }
+
+        // Cerrar sesión
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'login.html';
+        }
+
+        // Verificar autenticación
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const role = localStorage.getItem('userRole');
+            const email = localStorage.getItem('userEmail');
+
+            console.log('🔐 Verificando autenticación:', {
+                token: !!token,
+                role,
+                email
+            });
+
+            if (!token) {
+                showMessage('❌ No hay sesión activa. Redirigiendo al login...', 'error');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+                return false;
+            }
+
+            if (role !== '2') {
+                showMessage('❌ No tienes permisos de monitor. Redirigiendo...', 'error');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+                return false;
+            }
+
+            // Mostrar información del usuario
+            document.getElementById('userName').textContent = email || 'Monitor';
+            return true;
+        }
+
+        // Inicializar dashboard
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('🚀 Inicializando dashboard del monitor...');
+
+            if (checkAuth()) {
+                loadChildrenList();
+                showMessage('✅ ¡Bienvenido al Dashboard del Monitor!');
+                console.log('📊 Dashboard cargado correctamente');
+            }
+        });
+    </script>
+</body>
+</html>

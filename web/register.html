@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registro — Colonia</title>
+  <style>
+    :root { --gap: 14px; --radius: 12px; }
+    * { box-sizing: border-box; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f172a; color: #e2e8f0; }
+    .card { width: 100%; max-width: 480px; background: #111827; padding: 28px; border-radius: var(--radius); box-shadow: 0 10px 25px rgba(0,0,0,.35); }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    p.sub { margin: 0 0 22px; color: #94a3b8; font-size: 14px; }
+    label { display: block; font-size: 14px; margin-bottom: 6px; color: #cbd5e1; }
+    input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #334155; background: #0b1220; color: #e2e8f0; }
+    input:focus { outline: none; border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.2); }
+    .row { display: grid; gap: var(--gap); margin-bottom: var(--gap); }
+    button { width: 100%; padding: 12px 16px; border: 0; border-radius: 10px; background: #10b981; color: white; font-weight: 600; cursor: pointer; }
+    button[disabled] { opacity: .7; cursor: not-allowed; }
+    .muted { font-size: 12px; color: #94a3b8; margin-top: 10px; }
+    .error { background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; padding: 10px; border-radius: 10px; margin: 10px 0 0; font-size: 13px; white-space: pre-wrap; }
+    .ok { background: #052e1a; color: #bbf7d0; border: 1px solid #22c55e; padding: 10px; border-radius: 10px; margin: 10px 0 0; font-size: 13px; }
+    a { color: #93c5fd; text-decoration: none; }
+    .hint { font-size: 12px; opacity:.8; margin-top:8px }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="title">
+    <h1 id="title">Crear cuenta</h1>
+    <p class="sub">Te enviaremos un mail con el enlace de verificación</p>
+
+    <form id="form" class="row" autocomplete="on" novalidate>
+      <div class="row">
+        <label for="r_first">Nombre</label>
+        <input id="r_first" placeholder="Nombre" required />
+      </div>
+      <div class="row">
+        <label for="r_last">Apellido</label>
+        <input id="r_last" placeholder="Apellido" required />
+      </div>
+      <div class="row">
+        <label for="r_email">Email</label>
+        <input id="r_email" type="email" placeholder="usuario@correo.com" autocomplete="email" required />
+      </div>
+      <div class="row">
+        <label for="r_pwd">Password</label>
+        <input id="r_pwd" type="password" placeholder="••••••" autocomplete="new-password" required />
+      </div>
+
+      <button id="btn" type="submit">Crear cuenta</button>
+      <div id="msg" class="hint" role="status">Conectando con la API…</div>
+    </form>
+
+    <p class="muted">¿Ya tenés cuenta? <a href="./login.html">Iniciar sesión</a></p>
+  </div>
+
+<script>
+const $ = (s)=>document.querySelector(s);
+const msg = $('#msg'), btn = $('#btn'), form = $('#form');
+
+const setMsg = (t='', type='hint') => { msg.textContent = t; msg.className = type; };
+const tryJSON = t => { try { return JSON.parse(t||'{}'); } catch { return {}; } };
+
+const CANDS = [ location.origin.startsWith('http') ? location.origin : null,
+  'http://localhost:5183','https://localhost:7183','http://127.0.0.1:5183' ].filter(Boolean);
+
+const ping = async base => {
+  const u = base.replace(/\/$/,'') + '/health';
+  const ctrl = new AbortController(); const id = setTimeout(()=>ctrl.abort(), 1000);
+  try{ const r = await fetch(u,{signal:ctrl.signal,mode:'cors'}); clearTimeout(id); return r.ok; }
+  catch{ clearTimeout(id); return false; }
+};
+
+let API_BASE = null;
+(async ()=>{
+  for (const c of CANDS) if (await ping(c)) { API_BASE = c.replace(/\/$/,''); break; }
+  setMsg(API_BASE ? '' : 'No se pudo conectar con la API', API_BASE ? 'hint' : 'error');
+})();
+
+async function apiFetch(path, opt){
+  if (!API_BASE) throw new Error('API no disponible');
+  const res = await fetch(API_BASE + path, { mode:'cors', ...opt });
+  const text = await res.text();
+  return { res, text, json: tryJSON(text) };
+}
+
+form.addEventListener('submit', async (e)=>{
+  e.preventDefault(); btn.disabled = true; setMsg('');
+
+  const body = {
+    firstName: $('#r_first').value.trim(),
+    lastName:  $('#r_last').value.trim(),
+    email:     $('#r_email').value.trim().toLowerCase(),
+    password:  $('#r_pwd').value
+  };
+
+  if (!body.firstName || !body.lastName || !body.email || !body.password) {
+    setMsg('Completá todos los campos obligatorios.', 'error'); btn.disabled=false; return;
+  }
+
+  try {
+    const { res, text, json } = await apiFetch('/auth/register', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)
+    });
+
+    if (!res.ok) {
+      const human = (res.status === 409) ? 'El email ya está registrado.'
+                   : (json.message || text || `Error HTTP ${res.status}`);
+      return setMsg(human, 'error');
+    }
+
+    // Solo mensaje, sin link
+    setMsg('✅ Cuenta creada. Revisá tu casilla de correo para verificarla.', 'ok');
+  } catch (err) {
+    setMsg('Error: ' + (err?.message || String(err)), 'error');
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

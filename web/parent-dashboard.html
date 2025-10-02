@@ -1,0 +1,625 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Padre - Colonia de Vacaciones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #059669;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+            .hero h1 {
+                font-size: 2.5em;
+                margin-bottom: 10px;
+            }
+
+            .hero p {
+                font-size: 1.2em;
+                opacity: 0.9;
+            }
+
+        /* INFO GRID */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+            .info-card h3 {
+                color: var(--primary);
+                margin-bottom: 15px;
+                font-size: 1.3em;
+            }
+
+        .child-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .child-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* ACTIVIDADES */
+        .actividades-list {
+            list-style: none;
+        }
+
+        .actividad-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+            .actividad-item:last-child {
+                border-bottom: none;
+            }
+
+        .actividad-icon {
+            width: 40px;
+            height: 40px;
+            background: #e0f2fe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2em;
+        }
+
+        .actividad-content {
+            flex: 1;
+        }
+
+        .actividad-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .actividad-details {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* NOVEDADES */
+        .novedades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .novedad-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .novedad-image {
+            width: 100%;
+            height: 200px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 3em;
+        }
+
+        .novedad-content {
+            padding: 20px;
+        }
+
+        .novedad-meta {
+            color: var(--gray);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .novedad-text {
+            margin-bottom: 15px;
+        }
+
+        /* BADGES */
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* QUICK ACTIONS */
+        .quick-actions {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: var(--dark);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: var(--light);
+            border: 2px dashed var(--border);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--dark);
+        }
+
+            .action-btn:hover {
+                border-color: var(--primary);
+                background: #e0f2fe;
+                transform: translateY(-2px);
+            }
+
+        .action-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: 600;
+            }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background: var(--primary-dark);
+            }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .novedades-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="user-info">
+                <div class="user-avatar">P</div>
+                <div>
+                    <h2 id="userName">Padre/Madre</h2>
+                    <p id="userEmail">padre@example.com</p>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">🚪 Cerrar Sesión</button>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <h1>👋 ¡Bienvenido a la Colonia!</h1>
+            <p>Mantente informado sobre las actividades de tu hijo</p>
+        </section>
+
+        <!-- INFORMACIÓN RÁPIDA -->
+        <div class="info-grid">
+            <!-- INFORMACIÓN DEL HIJO -->
+            <div class="info-card">
+                <h3>👶 Información de tu Hijo</h3>
+                <div class="child-info">
+                    <div class="child-avatar">J</div>
+                    <div>
+                        <h4>Juan Pérez</h4>
+                        <p>8 años - Grupo 2</p>
+                        <span class="badge badge-success">✅ Asistió hoy</span>
+                    </div>
+                </div>
+                <div class="child-details">
+                    <p><strong>Monitor:</strong> Carlos Gómez</p>
+                    <p><strong>Alergias:</strong> Ninguna</p>
+                    <p><strong>Medicación:</strong> No requiere</p>
+                </div>
+            </div>
+
+            <!-- PRÓXIMAS ACTIVIDADES -->
+            <div class="info-card">
+                <h3>📅 Próximas Actividades</h3>
+                <ul class="actividades-list">
+                    <li class="actividad-item">
+                        <div class="actividad-icon">🏊</div>
+                        <div class="actividad-content">
+                            <div class="actividad-title">Natación en piscina</div>
+                            <div class="actividad-details">Hoy - 10:00 AM</div>
+                        </div>
+                    </li>
+                    <li class="actividad-item">
+                        <div class="actividad-icon">🎨</div>
+                        <div class="actividad-content">
+                            <div class="actividad-title">Taller de arte</div>
+                            <div class="actividad-details">Mañana - 2:00 PM</div>
+                        </div>
+                    </li>
+                    <li class="actividad-item">
+                        <div class="actividad-icon">⚽</div>
+                        <div class="actividad-content">
+                            <div class="actividad-title">Torneo de fútbol</div>
+                            <div class="actividad-details">Viernes - 11:00 AM</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ACCIONES RÁPIDAS -->
+        <section class="quick-actions">
+            <h2 class="section-title">⚡ Acciones Rápidas</h2>
+            <div class="actions-grid">
+                <a href="#" class="action-btn" onclick="openModal('autorizacionesModal')">
+                    <div class="action-icon">📝</div>
+                    <div>Firmar Autorizaciones</div>
+                </a>
+                <a href="#" class="action-btn" onclick="openModal('contactoModal')">
+                    <div class="action-icon">📞</div>
+                    <div>Contactar Monitor</div>
+                </a>
+                <a href="#" class="action-btn" onclick="openModal('asistenciaModal')">
+                    <div class="action-icon">✅</div>
+                    <div>Ver Asistencia</div>
+                </a>
+                <a href="#" class="action-btn" onclick="openModal('encuestasModal')">
+                    <div class="action-icon">📋</div>
+                    <div>Encuestas</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ÚLTIMAS NOVEDADES -->
+        <section class="quick-actions">
+            <h2 class="section-title">📢 Últimas Novedades del Grupo</h2>
+            <div class="novedades-grid">
+                <div class="novedad-card">
+                    <div class="novedad-image">📷</div>
+                    <div class="novedad-content">
+                        <div class="novedad-meta">Por Carlos Gómez • Hace 2 horas</div>
+                        <h4>¡Día de piscina increíble! 🏊</h4>
+                        <p class="novedad-text">Los niños disfrutaron mucho de la actividad en la piscina. Todos demostraron gran progreso en sus habilidades acuáticas.</p>
+                        <span class="badge badge-info">Grupo 2</span>
+                    </div>
+                </div>
+                <div class="novedad-card">
+                    <div class="novedad-image">🎨</div>
+                    <div class="novedad-content">
+                        <div class="novedad-meta">Por Ana López • Ayer</div>
+                        <h4>Taller de arte creativo</h4>
+                        <p class="novedad-text">Hoy exploramos diferentes técnicas de pintura. Los niños crearon obras maravillosas llenas de color e imaginación.</p>
+                        <span class="badge badge-info">Actividad grupal</span>
+                    </div>
+                </div>
+                <div class="novedad-card">
+                    <div class="novedad-content">
+                        <div class="novedad-meta">Por la coordinación • Hace 2 días</div>
+                        <h4>Recordatorio importante</h4>
+                        <p class="novedad-text">El viernes tendremos excursión al parque natural. Por favor firmar la autorización digital antes del jueves.</p>
+                        <span class="badge badge-warning">⚠️ Pendiente de firma</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- MODALES -->
+    <!-- Modal Autorizaciones -->
+    <div id="autorizacionesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📝 Autorizaciones Pendientes</h3>
+                <button class="close-modal" onclick="closeModal('autorizacionesModal')">×</button>
+            </div>
+            <div class="form-group">
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                    <h4>🚌 Excursión al Parque Natural</h4>
+                    <p>Fecha: Viernes 15 de Octubre</p>
+                    <p>Lugar: Parque Natural Municipal</p>
+                    <p><strong>Estado:</strong> <span class="badge badge-warning">Pendiente de firma</span></p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>💬 Comentarios (opcional):</label>
+                <textarea class="form-control" rows="3" placeholder="Alguna observación o comentario..."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="firmarAutorizacion()">✅ Firmar Autorización</button>
+        </div>
+    </div>
+
+    <!-- Modal Contactar Monitor -->
+    <div id="contactoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📞 Contactar al Monitor</h3>
+                <button class="close-modal" onclick="closeModal('contactoModal')">×</button>
+            </div>
+            <div class="form-group">
+                <label>Para:</label>
+                <input type="text" class="form-control" value="Carlos Gómez - Monitor Grupo 2" readonly>
+            </div>
+            <div class="form-group">
+                <label>Asunto:</label>
+                <input type="text" class="form-control" placeholder="Ej: Consulta sobre actividad...">
+            </div>
+            <div class="form-group">
+                <label>Mensaje:</label>
+                <textarea class="form-control" rows="5" placeholder="Escribe tu mensaje aquí..."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="enviarMensaje()">📤 Enviar Mensaje</button>
+        </div>
+    </div>
+
+    <script>
+        // DATOS DE EJEMPLO
+        const datosPadre = {
+            nombre: "Ana López",
+            email: "padre@example.com",
+            hijo: {
+                nombre: "Juan Pérez",
+                edad: 8,
+                grupo: "Grupo 2",
+                monitor: "Carlos Gómez",
+                asistioHoy: true,
+                alergias: "Ninguna",
+                medicacion: "No requiere"
+            }
+        };
+
+        // INICIALIZACIÓN
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarDatosUsuario();
+        });
+
+        function cargarDatosUsuario() {
+            const userEmail = localStorage.getItem('userEmail') || datosPadre.email;
+            const userName = userEmail.split('@')[0];
+
+            document.getElementById('userEmail').textContent = userEmail;
+            document.getElementById('userName').textContent = userName.charAt(0).toUpperCase() + userName.slice(1);
+        }
+
+        // FUNCIONES MODALES
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Cerrar modal al hacer click fuera
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // FUNCIONALIDADES
+        function firmarAutorizacion() {
+            alert('✅ Autorización firmada exitosamente');
+            closeModal('autorizacionesModal');
+        }
+
+        function enviarMensaje() {
+            alert('📤 Mensaje enviado al monitor');
+            closeModal('contactoModal');
+        }
+
+        // LOGOUT
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
